@@ -1,0 +1,25 @@
+@use '@angular/material' as mat;
+@use '@angular/material/core/m2' as mat-m2;
+
+/* Include Material core styles */
+@include mat.core();
+
+/* Define custom palettes */
+$my-primary: mat-m2.define-palette(mat-m2.$indigo-palette);
+$my-accent: mat-m2.define-palette(mat-m2.$pink-palette, A200, A100, A400);
+
+/* Define light theme */
+$my-theme: mat-m2.define-light-theme((
+  color: (
+    primary: $my-primary,
+    accent: $my-accent,
+  )
+));
+
+/* Apply Material theme to all components */
+@include mat.all-component-themes($my-theme);
+
+/* Tailwind layers (must come after Material setup) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
